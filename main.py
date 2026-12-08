@@ -53,10 +53,10 @@ def get_popo_response(user_id, text):
 
     try:
         completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=user_memories[user_id],
             temperature=0.7, 
-            max_tokens=200
+            max_tokens=400
         )
         ai_reply = completion.choices[0].message.content
         user_memories[user_id].append({"role": "assistant", "content": ai_reply})
